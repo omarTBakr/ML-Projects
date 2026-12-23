@@ -3,7 +3,7 @@
 
 # Credit Card Fraud Detection
 
-This project focuses on the challenging task of detecting fraudulent credit card transactions using a variety of machine learning models. The primary goal is to compare different modeling approaches for handling severely imbalanced data, with a specific emphasis on algorithmic solutions like custom loss functions over data-level solutions like resampling.
+This project focuses on the challenging task of detecting fraudulent credit card transactions using a variety of machine learning models. The primary goal is to compare different modeling approaches for handling severely imbalanced data, with a specific emphasis on algorithmic solutions like focal loss and class weights over data-level solutions like resampling.
 
 The dataset used is the highly popular [Credit Card Fraud Detection Dataset from Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), which contains transactions made by European cardholders.
 
@@ -13,7 +13,7 @@ A key characteristic of this dataset is its severe class imbalance: **less than 
 
 -   The project's main focus is on the **modeling phase**. Feature engineering and extensive exploratory data analysis (EDA) were intentionally kept minimal to concentrate on model performance.
 -   The data used for training and evaluation is sourced from the `data/raw/split/` directory, which was pre-split as part of a course requirement.
--   The repository includes implementations of custom PyTorch classes (like Focal Loss) that are integral to the project's experiments.
+-   The repository includes custom PyTorch classes, trained with torchvision's `sigmoid_focal_loss`, that are integral to the project's experiments.
 
 ## Data Fields
 
@@ -89,11 +89,11 @@ The main script `main.py` is used to run experiments. You can configure it to tr
 
 For example, to run the Logistic Regression training script directly:
 ```bash
-python -m models.LogisticRegression.base
+python -m models.LogesticRegression.base
 ```
 Similarly, to run the training for the model with Focal Loss:
 ```bash
-python -m models.LogisticRegression.focalloss
+python -m models.LogesticRegression.focalloss
 ```
 
 ### 3. Data Exploration
@@ -108,7 +108,7 @@ This project explored a wide array of classification algorithms to tackle the cl
 -   **Logistic Regression with Focal Loss:** An algorithmic approach to focus training on hard-to-classify examples (i.e., the minority fraud class).
 -   **Tree-Based Models:** A comprehensive suite including Decision Tree, Random Forest, AdaBoost, Gradient Boosting, XGBoost, LightGBM, and CatBoost.
 -   **K-Nearest Neighbors (KNN)**
--   **Neural Network with Focal Loss:** A PyTorch-based MLP designed to use Focal Loss.
+-   **`NNFocal`:** Intended as an MLP with Focal Loss, but `NNWithFocalLoss` currently builds the single linear layer, so its reported scores are those of a second logistic regression with Focal Loss, trained with different settings.
 -   **Ensemble Methods:** A hard-voting classifier combining the predictions of several of the best-performing models.
 
 It was observed that boosting algorithms generally yielded the best performance in identifying fraudulent transactions.

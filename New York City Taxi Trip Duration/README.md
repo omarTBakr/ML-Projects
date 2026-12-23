@@ -153,8 +153,8 @@ The modeling process involves the following key steps:
 1.  **Feature splitting:** Separating features from the target variable.
 2.  **Custom feature engineering:** Creating new features based on domain knowledge and EDA insights (detailed in `featureEngineering.py`).
 3.  **One-Hot Encode categorical features:** Converting categorical variables into a numerical format suitable for machine learning models.
-4.  **Polynomial Features (degree=2):** Generating interaction terms and polynomial features to capture non-linear relationships.
-5.  **Scaling:** Standardizing features (e.g., using StandardScaler).
+4.  **Scaling:** Bringing every feature to the 0–1 range with MinMaxScaler, fitted on the training set only.
+5.  **Polynomial Features (degree=2):** Generating interaction terms and polynomial features to capture non-linear relationships.
 6.  **Model Training:** Using algorithms like Ridge Regression.
 
 ### Diagrams

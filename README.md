@@ -46,11 +46,11 @@ the exercise: accuracy is the wrong metric, and precision/recall trade-offs deci
 
 The comparison is deliberately narrow — one dataset, minimal feature engineering, many models
 — so that what is being measured is the *handling of imbalance* rather than a better feature
-set. It favours **algorithmic** solutions over data-level ones: a custom **Focal Loss** in
-PyTorch and class weighting, rather than SMOTE or undersampling.
+set. It favours **algorithmic** solutions over data-level ones: **Focal Loss** in
+PyTorch (torchvision's implementation) and class weighting, rather than SMOTE or undersampling.
 
-Benchmarked across logistic regression (plain and focal-loss), k-nearest neighbours, decision
-trees, random forests, AdaBoost and XGBoost, a small neural network, and a voting ensemble.
+Benchmarked across logistic regression (plain, and two focal-loss variants), k-nearest neighbours, decision
+trees, random forests, AdaBoost and XGBoost, and a voting ensemble.
 Every run is saved with its metrics so the comparison is reproducible rather than remembered.
 
 Concepts: logistic regression · the imbalanced-data metric problem · focal loss and class
