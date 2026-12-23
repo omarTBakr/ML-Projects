@@ -157,6 +157,22 @@ The modeling process involves the following key steps:
 5.  **Scaling:** Standardizing features (e.g., using StandardScaler).
 6.  **Model Training:** Using algorithms like Ridge Regression.
 
+### Diagrams
+
+Blue is data, grey is stored, green is a model, amber is a decision, and white is a plain step. The text on each arrow is the shape of the data (rows × columns). The Graphviz sources are in [`diagrams/`](diagrams/).
+
+**The splits, before and after the distance filter**
+
+![Kaggle training file split into 1,000,000, 229,319 and 229,322 trips, then filtered](diagrams/splits.png)
+
+**Training, with the shape at each step**
+
+![1,000,000 x 10 raw columns to 55 features, 980,000 rows after the filter, 1,596 polynomial terms, then Ridge](diagrams/pipeline.png)
+
+**Where the 55 features come from**
+
+![The 55 features grouped by source: time, distance, routing, boroughs, traffic, weather](diagrams/features.png)
+
 ### Results
 
 The following table summarizes the model performance on the train, validation, and test sets:

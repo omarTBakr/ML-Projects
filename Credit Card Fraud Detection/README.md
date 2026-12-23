@@ -113,6 +113,26 @@ This project explored a wide array of classification algorithms to tackle the cl
 
 It was observed that boosting algorithms generally yielded the best performance in identifying fraudulent transactions.
 
+## Diagrams
+
+Blue is data, grey is stored, green is a model, amber is a decision, and white is a plain step. The text on each arrow is the shape of the data (rows × columns). The Graphviz sources are in [`diagrams/`](diagrams/).
+
+### From raw transactions to scores
+
+![284,804 transactions split 60/20/20, grid search on train, scores on validation and test](diagrams/pipeline.png)
+
+### XGBoost, the best model on the test set
+
+![7,500 trees added one after another, each counting 1%, then a sigmoid](diagrams/boost.png)
+
+### Logistic regression with focal loss
+
+![Batches of 512 by 30 through one linear layer of 31 parameters, trained with focal loss](diagrams/focal.png)
+
+### Hard voting
+
+![Eleven models vote on 56,960 test transactions and the majority wins](diagrams/voting.png)
+
 ## Results
 
 The performance of each model was evaluated on a variety of metrics suitable for imbalanced classification, including F1-score, Average Precision (AP), and ROC AUC. XGBoost emerged as the top-performing model.
